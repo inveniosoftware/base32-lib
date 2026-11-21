@@ -123,3 +123,15 @@ def test_decode_checksum():
 def test_decode_invalid_checksum():
     with pytest.raises(ValueError):
         assert base32.decode("16j44", checksum=True)
+
+
+def test_decode_checksum_with_hyphen_inside_checksum():
+    assert base32.decode("1-6-j-8-2", checksum=True) == 1234
+
+
+def test_decode_checksum_rejects_non_digit_checksum():
+    with pytest.raises(ValueError):
+        base32.decode("16j+8", checksum=True)
+
+    with pytest.raises(ValueError):
+        base32.decode("16j٨٢", checksum=True)
