@@ -7,6 +7,11 @@
 Changes
 =======
 
+Version v1.1.2 (released 2026-12-11)
+
+- fix(decode): remove hyphens before splitting off the checksum
+    * ensure checksum uses 0-9 digits
+- build: bump min required Python to 3.11
 
 Version v1.1.1 (released 2026-07-16)
 
